@@ -53,4 +53,4 @@ Librerías: `numpy`, `pandas`, `matplotlib`, `scipy`, `openpyxl` (todas vienen i
 
 ## Equipo
 
-Emanuel Henao · Juan Pablo · Juan Sebastián Yepez — Universidad Nacional de Colombia.
+Emanuel Henao · Juan Pablo Montoya · Juan Sebastián Yepez — Universidad Nacional de Colombia.
