@@ -53,6 +53,4 @@ Todos los datos son oficiales o vienen de reanálisis científicos estándar. El
 - La estación no está sobre el glaciar.
 - El modelo lineal da áreas negativas desde 2055, así que solo lo usamos entre 1959 y 2024.
 
-## Uso de IA
 
-Usamos IA como apoyo para buscar y revisar las fuentes, escribir partes del código y organizar el cuaderno. Las partes más avanzadas del código llevan el comentario `# Con ayuda:`. El detalle de cada integrante está en `bitacoras_ia/`.
