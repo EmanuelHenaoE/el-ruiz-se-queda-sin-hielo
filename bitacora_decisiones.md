@@ -1,71 +1,70 @@
 # Bitácora de decisiones
 
-Registro de las decisiones metodológicas del proyecto: qué decidimos, por qué y qué alternativas descartamos.
+Fenómeno: El Ruiz se queda sin hielo. Equipo: Juan Pablo Montoya Rivera, Emanuel Henao Echeverry y Juan Sebastián Yépez.
 
-## Datos
 
-**1. Fuente del área glaciar: IDEAM.**
-Es la operación estadística oficial (certificada por el DANE) y cubre los 6 nevados desde mediados del siglo XIX. El dato de "mediados del siglo XIX" lo ubicamos en 1850 para poder graficarlo, sabiendo que es aproximado. Entre ese dato y 1959 no hay mediciones; lo mostramos punteado.
+## 1. La pregunta del proyecto
 
-**2. Clima local con reanálisis ERA5, y no solo con estaciones.**
-- *Problema:* en datos.gov.co el IDEAM solo publica el registro automático reciente de la estación Las Brisas (meses dispersos entre 2019 y 2026). Las series largas convencionales están en el portal DHIME, que no permite descarga automática.
-- *Decisión:* usar ERA5 (ECMWF/Copernicus), el reanálisis estándar en climatología, con datos diarios desde 1950 y ajustado a 4.900 m.
-- *Validación:* comparamos ERA5 con Las Brisas (17 meses con al menos 20 días de datos). La diferencia media (4,9 °C) equivale a un gradiente de 6,3 °C/km, muy cerca del valor típico de 6,5 °C/km, y las series se correlacionan (r = 0,74).
-- *Pendiente sugerido:* descargar manualmente de DHIME la serie de Las Brisas desde 1981 para una validación más larga.
+Alternativas: la pregunta de partida del enunciado (a qué ritmo pierde área el glaciar y cuándo desaparecería), o preguntas que se respondieran con un extremo o con el cruce de un umbral.
+Decisión: la pregunta descriptiva "¿Cómo ha evolucionado el área glaciar del Nevado del Ruiz entre 1959 y 2024 y qué comportamientos se observan al compararla con los registros de temperatura y precipitación?".
+Razón: con los datos que hay (14 áreas con año exacto y un clima con muchos huecos) podemos describir cómo cambió el área y comparar comportamientos, pero no decir con seguridad cuándo desaparecería.
 
-**3. Segunda fuente independiente: NASA POWER.**
-Para no depender de un solo reanálisis. Coincide con ERA5 en el calentamiento, la baja de humedad y la baja de nubosidad.
+## 2. Fuente de los datos del área
 
-**4. ERA5-Land descartado como fuente principal.**
-Da temperaturas ≈ 2,4 °C más altas que lo que implica la estación (ERA5 cuadra con el gradiente) y su precipitación viene vacía en este punto. Lo dejamos en `datos/` solo como referencia.
+Alternativas: copiar a mano las tablas del PDF del informe 2024 del IDEAM; usar la serie anual de MapBiomas; usar áreas calculadas con imágenes Landsat de un artículo.
+Decisión: el Excel del IDEAM, hoja del Nevado del Ruiz.
+Razón: es la fuente oficial, trae años exactos y es una sola fuente, así que no mezclamos datos calculados con métodos distintos.
 
-**5. Las tendencias de ERA5 se calculan desde 1979.**
-Antes de la era satelital ERA5 tiene saltos poco realistas en esta zona (por ejemplo, 1957–1958). Las gráficas muestran el periodo previo sombreado.
+## 3. El dato de "mediados del siglo XIX"
 
-**6. La precipitación se analiza como anomalía y tendencia, no en valor absoluto.**
-Las celdas de los reanálisis (28–60 km) no representan bien la lluvia en una cumbre. Además, ERA5 y NASA POWER discrepan: NASA POWER muestra un salto brusco hacia el año 2000 que parece un cambio en los datos de entrada del modelo. Por eso concluimos que la precipitación es "no concluyente".
+Alternativas: dejarlo fuera de la base porque no tiene año exacto, o ponerle un año aproximado.
+Decisión: usar 1850 y marcarlo como aproximado en la columna `anio_aproximado`.
+Razón: es un dato histórico importante y el mismo IDEAM usa 1850 como referencia en su Excel. Como se estimó por las huellas del hielo en el terreno y no con satélite, no lo usamos en los modelos y lo dejamos para comparar.
 
-**7. Los datos se guardan en el repositorio y además tienen URL oficial.**
-El cuaderno busca primero en `datos/` local, luego en GitHub y por último en la fuente oficial. Así es reproducible aunque una fuente cambie, y siempre se sabe de dónde salió cada número. No se usan claves de API.
+## 4. Años que entran en los modelos
 
-## Análisis
+Alternativas: ajustar los modelos con todos los datos desde 1850, o solo con 1959 a 2024.
+Decisión: ajustar solo con 1959 a 2024 (14 datos) y usar t = año − 1959.
+Razón: es el periodo de la pregunta y el dato de 1850 es aproximado y está a 109 años del siguiente. Además, así el dato de 1850 sirve para revisar el modelo. Propuesta con ayuda de la IA al revisar el cuaderno.
 
-**8. Tasa relativa (% por año) además de km² por año.**
-Un glaciar pequeño no puede perder muchos km² aunque esté desapareciendo. La tasa relativa muestra que la pérdida se acelera.
+## 5. Datos de clima: DHIME en lugar de ERA5
 
-**9. Relación área–temperatura con 10 años de retraso.**
-Los glaciares responden al clima con retraso. Usamos la temperatura media de los 10 años previos a cada medición (r = −0,87, desde 1975).
+Alternativas: la temperatura y la lluvia estimadas de ERA5 (vía Open-Meteo), NASA POWER, CO₂ y temperatura global de la NOAA, o la estación Las Brisas por datos.gov.co.
+Decisión: usar la temperatura y la lluvia mensuales de la estación Las Brisas bajadas de DHIME y no usar ERA5.
+Razón: DHIME trae mediciones de una estación del IDEAM en el Nevado del Ruiz, mientras que ERA5 es una estimación de un modelo ajustada a una altura. Se toma la estación Las Brisas ya que es la estación mas cercana al glacial y además con mayor cantidad de datos.
 
-**10. El Niño se analiza sobre la temperatura sin tendencia.**
-Así separamos la variabilidad año a año (El Niño) de la tendencia de largo plazo (calentamiento). Clasificamos los años por el ONI medio anual (±0,5).
+## 6. Conservar el índice ONI
 
-**11. No usamos los intervalos de área para medir el efecto de El Niño.**
-Probamos correlacionar la tasa de pérdida de cada intervalo con el ONI medio, pero con tan pocos intervalos y fechas de imagen variables el resultado no era robusto. Preferimos apoyarnos en la temperatura y en los balances de masa que reporta el IDEAM.
+Alternativas: no usar ningún dato de El Niño.
+Decisión: conservar `noaa_cpc_oni.txt`.
+Razón: el equipo lo consideró muy importante para el proyecto. Con la estación vimos que en años de El Niño la lluvia tiende a ser menor.
 
-**12. Efecto volcánico estimado contra el ritmo previo a 1985.**
-Prolongamos la tendencia 1959–1985 y medimos cuánto se desvió el área en 1990 (≈ 4 km² menos). No lo atribuimos todo a la erupción: el IDEAM estima ≈ 10 % fundido directamente.
+## 7. Cómo sacar un valor por año del clima
 
-## Proyecciones
+Alternativas: rellenar los meses que faltan, exigir los 12 meses, o exigir al menos 10; para la lluvia, sumar el año o sacar el promedio mensual.
+Decisión: no rellenar nada, usar solo años con al menos 10 meses, y usar el promedio mensual (mm por mes) para la lluvia.
+Razón: rellenar sería inventar datos, exigir 12 meses dejaba muy pocos años, y la suma de la lluvia queda más baja de lo real cuando faltan meses. El 10 es una decisión nuestra y no tiene una razón técnica. Propuesta con ayuda de la IA.
 
-**13. Dos caminos independientes en vez de uno.**
-Uno estadístico (tendencia del área) y uno climático (escenarios IPCC). Si coinciden, la conclusión es más sólida; si no, el rango muestra la incertidumbre real.
+## 8. No ajustar un modelo entre el área y el clima
 
-**14. Umbral de 1 km² para "prácticamente extinto".**
-Varios modelos nunca llegan exactamente a cero. Santa Isabel, con 0,16 km², ya perdió su glaciar de monitoreo.
+Alternativas: ajustar una recta o una función del área contra la temperatura y la lluvia, o solo comparar las gráficas y las tasas por periodos.
+Decisión: solo comparar por periodos y en gráficas separadas, sin modelo entre ellas.
+Razón: solo 9 años con área tienen clima, la estación está unos 630 m por debajo del hielo, los datos son preliminares y tanto el área como la temperatura cambian con el tiempo, así que cualquier relación sería poco confiable. El equipo pidió no forzar relaciones entre las variables.
 
-**15. Escenarios IPCC AR6: SSP1-2.6, SSP2-4.5 y SSP5-8.5.**
-Cubren el rango de emisiones bajas, intermedias y muy altas. Usamos los valores centrales de la tabla SPM.1 (2021–2040, 2041–2060, 2081–2100) interpolados año a año.
+## 9. Familia de funciones para el área
 
-**16. Monte Carlo para la incertidumbre.**
-2.000 simulaciones variando la amplificación local (2,0 ± 0,14) y la sensibilidad del área (−6,7 ± 1,2 km²/°C) según su error estadístico.
+Alternativas: lineal, exponencial, y otras del curso (polinómica, logarítmica, logística).
+Decisión: probar la lineal y la exponencial y elegir la lineal. Descartada: la exponencial.
+Razón: el error promedio fue de 0,64 km² contra 1,00 km². Además la recta, ajustada con datos de 1959 a 2024, da 47,8 km² para 1850 (el dato es 47,5) y la exponencial da unos 138 km². Las dos tienen dos parámetros, así que el error no favorece a la lineal por tener más. Pasa que la recta llega a 0 hacia 2055 y no tiene sentido después, por eso solo la usamos entre 1959 y 2024. Elegida con los resultados del cuaderno.
 
-**17. El camino B se interpreta como límite temprano.**
-Supone una respuesta lineal del área a la temperatura incluso cuando el hielo queda solo en la cima, donde la pérdida en km² tiende a frenarse.
+## 10. Punto de interés para la derivada
 
-## Presentación
+Alternativas: 2024 (el último dato) u otro año.
+Decisión: a = 2020.
+Razón: tiene mediciones a los dos lados (2019 y 2021), así que se puede comparar con las tasas por diferencias sin salirse de los datos. Propuesta con ayuda de la IA.
 
-**18. Nunca dos escalas en un mismo eje.**
-Variables con unidades distintas van en paneles separados.
+## 11. Cómo responder la pregunta con cálculo
 
-**19. Colores fijos por nevado.**
-Cada nevado conserva su color en todas las gráficas (el Ruiz siempre en azul).
+Alternativas: buscar un extremo, un punto de inflexión o el cruce de un umbral.
+Decisión: responder con la derivada del modelo, las tasas de cambio por tramos y la comparación con el clima.
+Razón: la pregunta es descriptiva, y un extremo, un punto de inflexión o un umbral habría que inventarlo porque la recta no los tiene.
