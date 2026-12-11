@@ -1,4 +1,4 @@
-# ❄️ El Ruiz se queda sin hielo
+# El Ruiz se queda sin hielo
 
 Proyecto final de Cálculo Diferencial 2026-II, Universidad Nacional de Colombia, sede Manizales.
 
