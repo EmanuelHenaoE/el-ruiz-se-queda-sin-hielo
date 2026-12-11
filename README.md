@@ -28,7 +28,7 @@ Estudiamos cómo cambió con los años el área del hielo del Nevado del Ruiz y 
 ├── predicciones/
 │   └── README.md             # Resumen de las proyecciones y su método
 ├── bitacora_decisiones.md    # Decisiones metodológicas y por qué se tomaron
-└── bitacoras_ia/             # Registro del uso de IA de cada integrante
+└── bitacoras_ia/             # Registro del uso de IA
 ```
 
 ## Datos
