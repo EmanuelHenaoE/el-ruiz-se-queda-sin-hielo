@@ -31,24 +31,20 @@ El análisis completo, con todas las gráficas y su explicación, está en el cu
 
 Todos los datos son oficiales o vienen de reanálisis científicos estándar. El detalle está en [`datos/FUENTES.md`](datos/FUENTES.md).
 
-- **IDEAM:** área y cambio de cobertura glaciar, mediados del siglo XIX – 2024; temperatura horaria de la estación Las Brisas (4.133 m).
-- **ERA5** (ECMWF / Copernicus): clima diario en el Ruiz, 1950–2025.
-- **NASA POWER** (MERRA-2 / CERES): clima mensual, 1981–2024.
-- **NOAA:** temperatura global (NCEI), CO₂ de Mauna Loa (GML), índice El Niño ONI (CPC).
-- **Servicio Geológico Colombiano** e **IPCC AR6**: contexto volcánico y escenarios de calentamiento.
+- **IDEAM:** área y cambio de cobertura glaciar, mediados del siglo XIX – 2024; temperatura media mensual de la estación Las Brisas (4.133 m), precipitación media mensual de la estación Las Brisas (4.133 m).
+- **NOAA:** índice El Niño ONI (CPC).
 
 ## Cómo ejecutarlo
 
 1. Abre el cuaderno con el botón **Abrir en Colab** de arriba.
 2. *Entorno de ejecución → Ejecutar todas*.
 
-No hace falta subir nada: el cuaderno descarga cada archivo desde la carpeta `datos/` de este repositorio y, si no lo encuentra, desde su fuente oficial. No se usan claves de API.
+No hace falta subir nada: el cuaderno descarga cada archivo desde la carpeta `datos/` de este repositorio.
 
 Librerías: `numpy`, `pandas`, `matplotlib`, `scipy`, `openpyxl` (todas vienen instaladas en Colab).
 
 ## Limitaciones
 
-- Las series largas de estaciones del IDEAM no son de descarga automática, por eso el clima local viene de reanálisis (validados contra la estación Las Brisas, que solo tiene 17 meses públicos con datos suficientes).
 - Las proyecciones son modelos estadísticos sencillos: dan rangos, no fechas exactas. No simulan la física del hielo ni el efecto de la ceniza.
 
 ## Equipo
