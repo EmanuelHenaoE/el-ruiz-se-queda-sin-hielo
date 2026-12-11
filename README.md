@@ -1,19 +1,23 @@
 # ❄️ El Ruiz se queda sin hielo
 
+Proyecto final de Cálculo Diferencial 2026-II, Universidad Nacional de Colombia, sede Manizales.
+
+Equipo: Juan Pablo Montoya Rivera, Emanuel Henao Echeverry y Juan Sebastián Yépez.
+Profesor: Carlos Manuel Orrego Franco. Monitor: Juan Miguel Galeano.
+
 Análisis del deshielo del glaciar del **Volcán Nevado del Ruiz** (Caldas / Tolima, Colombia) con datos oficiales: qué está pasando, por qué y qué podemos esperar.
 
 El análisis completo, con todas las gráficas y su explicación, está en el cuaderno [`proyecto.ipynb`](proyecto.ipynb).
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EmanuelHenaoE/el-ruiz-se-queda-sin-hielo/blob/main/proyecto.ipynb)
 
-## Resultados principales
+## Pregunta
 
-| Pregunta | Respuesta corta |
-|---|---|
-| **¿Qué está pasando?** | El glaciar pasó de ≈ 47,5 km² (mediados del siglo XIX) a **7,17 km² en 2024**: perdió el **85 %**. Desde 2010 pierde entre 2 % y 4 % de su área por año, cada vez más rápido. |
-| **¿Por qué?** | Principalmente por el **aumento de la temperatura**: +0,4 °C por década a 4.900 m desde 1979, y la isoterma de 0 °C subió ≈ 160 m. El Ruiz se calienta ≈ **2 veces más rápido que el promedio global**. Menos nubes y humedad lo agravan, **El Niño** da empujones periódicos y la **erupción de 1985** causó una pérdida brusca, pero el volcán no explica la tendencia. |
-| **¿Qué pasará?** | Dos métodos independientes coinciden: el glaciar bajaría de 1 km² **entre ≈ 2040 y 2055**. Las emisiones futuras deciden si a finales de siglo queda algún hielo en la cima. |
-| **¿Qué hacer?** | Mitigar emisiones (la causa), evitar quemas y regular el turismo en el PNN Los Nevados (factores locales) y adaptarse, con el **páramo** como pieza central para el agua de la región. |
+¿Cómo ha evolucionado el área glaciar del Nevado del Ruiz entre 1959 y 2024 y qué comportamientos se observan al compararla con los registros de temperatura y precipitación?
+
+## De qué trata
+
+Estudiamos cómo cambió con los años el área del hielo del Nevado del Ruiz y qué tan rápido la perdió. Le ajustamos dos familias de funciones (lineal y exponencial), elegimos una, calculamos su derivada y comparamos las tasas de cambio con las que salen directamente de los datos. Después miramos la temperatura y la lluvia de una estación del IDEAM en el Ruiz y el índice de El Niño, solo para comparar comportamientos. No ajustamos ningún modelo entre el área y el clima y no afirmamos que uno cause al otro.
 
 ## Estructura del repositorio
 
@@ -34,19 +38,21 @@ Todos los datos son oficiales o vienen de reanálisis científicos estándar. El
 - **IDEAM:** área y cambio de cobertura glaciar, mediados del siglo XIX – 2024; temperatura media mensual de la estación Las Brisas (4.133 m), precipitación media mensual de la estación Las Brisas (4.133 m).
 - **NOAA:** índice El Niño ONI (CPC).
 
-## Cómo ejecutarlo
+## Resultados principales
 
-1. Abre el cuaderno con el botón **Abrir en Colab** de arriba.
-2. *Entorno de ejecución → Ejecutar todas*.
-
-No hace falta subir nada: el cuaderno descarga cada archivo desde la carpeta `datos/` de este repositorio.
-
-Librerías: `numpy`, `pandas`, `matplotlib`, `scipy`, `openpyxl` (todas vienen instaladas en Colab).
+- El área pasó de 21,0 km² en 1959 a 7,17 km² en 2024: perdió unos 13,8 km², cerca de dos tercios.
+- La recta que mejor sigue los datos pierde unos 0,23 km² por año (error promedio de 0,64 km²). La exponencial tuvo un error de 1,00 km².
+- La pérdida no fue pareja: unos 0,09 km²/año hasta 1985, 0,58 entre 1985 y 1997, 0,11 entre 1997 y 2010 y 0,23 desde 2010.
+- En la estación Las Brisas la temperatura media sube poco (unos 0,012 °C por año) y la lluvia no muestra tendencia. En años de El Niño la lluvia tiende a ser menor.
+- No se ve una relación clara entre el ritmo de pérdida de área y la temperatura o la lluvia de la estación.
 
 ## Limitaciones
 
-- Las proyecciones son modelos estadísticos sencillos: dan rangos, no fechas exactas. No simulan la física del hielo ni el efecto de la ceniza.
+- El dato de 1850 es aproximado y viene de otro tipo de medición.
+- Los datos de DHIME son preliminares y tienen huecos grandes. Solo 9 años con área medida tienen temperatura y 9 tienen lluvia.
+- La estación no está sobre el glaciar.
+- El modelo lineal da áreas negativas desde 2055, así que solo lo usamos entre 1959 y 2024.
 
-## Equipo
+## Uso de IA
 
-Emanuel Henao · Juan Pablo Montoya · Juan Sebastián Yepez — Universidad Nacional de Colombia.
+Usamos IA como apoyo para buscar y revisar las fuentes, escribir partes del código y organizar el cuaderno. Las partes más avanzadas del código llevan el comentario `# Con ayuda:`. El detalle de cada integrante está en `bitacoras_ia/`.
